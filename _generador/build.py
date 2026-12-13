@@ -509,7 +509,7 @@ def portada(archivo="index.html", hero=None):
     escribir(archivo, pagina(
         "Toronjita Gifts · Bouquets de globos, regalos y decoraciones en Vigo",
         "Bouquets de globos personalizados, regalos englobados, decoración de eventos, escaparates, bandejas brunch y sorpresas a medida en Vigo. 5,0 en Google. Entregas a domicilio.",
-        archivo, cuerpo, "inicio", [schema_negocio(), faq_schema(faq)], intro=True, cls="portada", robots=archivo != "index.html"))
+        archivo, cuerpo, "inicio", [schema_negocio(), faq_schema(faq)], intro=True, cls="portada", robots=archivo != "index.html", portada=archivo))
 
 
 # ---------------------------------------------------------------------------

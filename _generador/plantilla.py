@@ -195,7 +195,18 @@ def redes(clase):
             '</div>')
 
 
-def cabecera(actual=""):
+def cab_port(act=None):
+    if act is None:
+        return ""
+    opciones = (("index.html", "A", "Cine"), ("portada-b.html", "B", "Galería"))
+    links = "".join(f'<a href="{f}"{CUR_ATTR if f == act else ""} aria-label="Portada {l}: {n}"><b>{l}</b><span>{n}</span></a>' for f, l, n in opciones)
+    return f'<nav class="cab-port" aria-label="Elegir portada">{links}</nav>'
+
+
+CUR_ATTR = ' aria-current="page"'
+
+
+def cabecera(actual="", portada=None):
     def cur(x):
         return ' aria-current="page"' if x == actual else ""
     serv_m = "".join(f'<a href="{s["slug"]}" style="--i:{i};--sc:{s["color"]}"><img src="img/sellos/sello-{s["id"]}.webp" width="560" height="560" alt="" loading="lazy" decoding="async"><span>{esc(s["nombre"])}</span></a>' for i, s in enumerate(SERVICIOS))
@@ -211,6 +222,7 @@ def cabecera(actual=""):
       <a href="contacto.html"{cur("contacto")}>Contacto</a>
     </nav>
     <div class="cab-acc">
+      {cab_port(portada)}
       {redes("cab-redes")}
       <a class="cab-tel" href="tel:{N["tel_link"]}">{ico("tel")}<span>{N["tel"]}</span></a>
       <a class="btn btn-grad btn-sm" href="{wa()}" target="_blank" rel="noopener" data-cursor="¡Hola!">{ico("wa")}<span>Pedir sorpresa</span></a>
@@ -364,7 +376,7 @@ def schema_negocio():
     }
 
 
-def pagina(titulo_p, desc, slug, cuerpo, actual="", schemas=None, og_img="img/og/inicio.jpg", intro=False, cls="", robots=False):
+def pagina(titulo_p, desc, slug, cuerpo, actual="", schemas=None, og_img="img/og/inicio.jpg", intro=False, cls="", robots=False, portada=None):
     sch = "".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in (schemas or []))
     return f'''<!DOCTYPE html>
 <html lang="es">
@@ -402,7 +414,7 @@ def pagina(titulo_p, desc, slug, cuerpo, actual="", schemas=None, og_img="img/og
 </head>
 <body class="{cls}" data-wa="{N["wa"]}" data-mail="{N["email"]}">
 <div class="grano" aria-hidden="true"></div>
-{cabecera(actual)}
+{cabecera(actual, portada)}
 <main id="contenido">
 {cuerpo}
 </main>
