@@ -943,7 +943,8 @@ body.cab-fuera .sub-nav{top:14px}
   .etq-r{font-size:15px}
   .hero-b .hero-h1,.hero-c .hero-h1,.hero-d .hero-h1{font-size:clamp(60px,17vw,90px)}
   .hc-pol{width:42%}
-  .sel-portada{display:none}
+  .sel-portada{left:50%;right:auto;bottom:auto;top:78px;transform:translateX(-50%);padding:3px;font-size:11.5px;max-width:calc(100% - 20px);z-index:90;box-shadow:0 12px 26px -14px rgba(0,0,0,.7)}
+  .sel-portada a{padding:6px 10px 6px 6px}
   .sel-portada>span{display:none}
   .sel-portada{transition:opacity .4s}
   
