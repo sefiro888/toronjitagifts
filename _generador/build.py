@@ -347,8 +347,7 @@ def hero_pomelo():
 </section>'''
 
 
-PORTADAS = [("index.html", "A", "Cine", hero_cine), ("portada-b.html", "B", "Galería", hero_galeria),
-            ("portada-c.html", "C", "Arco", hero_arco), ("portada-d.html", "D", "Pomelo", hero_pomelo)]
+PORTADAS = [("index.html", "A", "Cine", hero_cine), ("portada-b.html", "B", "Galería", hero_galeria)]
 
 
 def selector(actual):
@@ -850,7 +849,7 @@ def servicio(s, idx):
     escribir(s["slug"], pagina(
         f"{s['nombre']} en Vigo · Toronjita Gifts",
         f"{s['resumen']} Pide presupuesto por WhatsApp al {N['tel']}.",
-        s["slug"], cuerpo, actual, [schema_negocio(), sch_srv, sch_mig, faq_schema(s["faq"])], f"img/h/{s['hero']}.webp"))
+        s["slug"], cuerpo, actual, [schema_negocio(), sch_srv, sch_mig, faq_schema(s["faq"])], f"img/og/{s['id']}.jpg"))
 
 
 # ---------------------------------------------------------------------------
@@ -931,7 +930,7 @@ def sobre():
     escribir("sobre-toronjita.html", pagina(
         "Nuestra historia · Toronjita Gifts, globos y regalos en Vigo",
         "Conoce Toronjita Gifts: un taller de sorpresas personalizadas en Vigo con raíces venezolanas y corazón gallego. Desde 2020 creando algo más que regalos.",
-        "sobre-toronjita.html", cuerpo, "sobre", [schema_negocio()], "img/h/260.webp"))
+        "sobre-toronjita.html", cuerpo, "sobre", [schema_negocio()], "img/og/sobre.jpg"))
 
 
 # ---------------------------------------------------------------------------
@@ -981,7 +980,7 @@ def contacto():
     escribir("contacto.html", pagina(
         "Contacto y presupuesto · Toronjita Gifts Vigo",
         f"Pide presupuesto de bouquets de globos, decoraciones y regalos personalizados en Vigo. WhatsApp {N['tel']}. {N['dir']}, Vigo. L–V 10:00–20:30.",
-        "contacto.html", cuerpo, "contacto", [schema_negocio(), faq_schema(faq)]))
+        "contacto.html", cuerpo, "contacto", [schema_negocio(), faq_schema(faq)], og_img="img/og/contacto.jpg"))
 
 
 def assets():

@@ -358,7 +358,7 @@
     gajos.forEach((g, i) => {
       g.addEventListener('mouseenter', () => { if (fino) { parar(); activar(i); } });
       g.addEventListener('mouseleave', () => { if (fino && !fijo) pausa = setTimeout(arrancar, 2500); });
-      g.addEventListener('click', () => { fijo = true; parar(); activar(i); });
+      g.addEventListener('click', () => { if ((!fino || innerWidth <= 980) && g.dataset.href) { location.href = g.dataset.href; return; } fijo = true; parar(); activar(i); });
       g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fijo = true; parar(); activar(i); } });
       g.addEventListener('focus', () => { parar(); activar(i); });
     });

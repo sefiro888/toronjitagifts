@@ -237,7 +237,31 @@ body.menu-abierto{overflow:hidden}
 body.menu-abierto .m-links a{opacity:1;transform:none}
 .m-serv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .m-serv a{display:flex;align-items:center;gap:10px;padding:8px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);font-weight:600;font-size:13.5px;line-height:1.2}
-.m-serv img{width:42px;height:42px;border-radius:11px;object-fit:cover;flex:none}
+.m-serv img{width:52px;height:52px;border-radius:50%;object-fit:contain;flex:none;background:#14050b;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--sc,#FF2D62) 60%,transparent))}
+/* Pie: franja de redes y WhatsApp */
+.pie-redes{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:34px 0 0;padding:20px 26px;border-radius:26px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.pr-l{font:800 12px/1 var(--f-sans);letter-spacing:.18em;text-transform:uppercase;color:var(--lima)}
+.pr-g{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pie-redes a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:transform .5s var(--ease),filter .3s}
+.pie-redes a .ico{width:21px;height:21px}
+.pie-redes a:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.pie-redes a.r-ig,.pie-redes a.r-fb,.pie-redes a.r-tt{background:var(--brand)}
+.pie-redes a.r-tt{box-shadow:-2px 0 0 #25F4EE,2px 0 0 #FE2C55}
+.pie-redes a.r-wa{background:#25D366}
+.pie-redes a.r-tel{width:auto;border-radius:999px;padding:0 18px;gap:8px;display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-weight:700;font-size:14px}
+.pie-redes a.r-tel .ico{width:18px;height:18px}
+/* Botón flotante de WhatsApp discreto con mensaje */
+.fab-wa{position:relative;display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 18px;border-radius:999px;background:var(--grad);color:#fff;font:700 15px/1.15 var(--f-sans);box-shadow:0 18px 36px -12px rgba(255,31,90,.75),0 0 0 1px rgba(255,255,255,.18) inset;transition:transform .5s var(--ease),box-shadow .5s;animation:fabEntra .9s var(--ease) both .7s}
+.fab-wa:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 24px 44px -12px rgba(255,31,90,.9)}
+.fab-wa-t{white-space:nowrap;display:flex;flex-direction:column;gap:3px}
+.fab-wa-eti{font:800 9.5px/1 var(--f-sans);letter-spacing:.18em;text-transform:uppercase;opacity:.9}
+.fab-wa-ico{position:relative;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 16px -6px rgba(0,0,0,.35)}
+.fab-wa-ico .ico{width:24px;height:24px;color:#25D366}
+.fab-wa-ico::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.75);animation:fabOnda 2.2s ease-out infinite;pointer-events:none}
+.fab-wa:hover .fab-wa-ico .ico{animation:fabSacude .6s var(--ease)}
+@keyframes fabOnda{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@keyframes fabSacude{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(12deg)}}
+@keyframes fabEntra{from{opacity:0;transform:translateY(30px) scale(.9)}to{opacity:1;transform:none}}
 .m-btns{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
 .m-btns .btn{flex:1}
 
@@ -922,7 +946,7 @@ body.cab-fuera .sub-nav{top:14px}
   .sel-portada{left:10px;right:10px;bottom:82px;justify-content:space-between;overflow-x:auto}
   .sel-portada>span{display:none}
   .sel-portada{transition:opacity .4s}
-  body.scrolled-lejos .sel-portada{opacity:0;pointer-events:none}
+  
   .tlf-pantalla{border-radius:30px}
 }
 
@@ -1670,7 +1694,7 @@ img[loading="lazy"].ok{opacity:1}
    ========================================================================= */
 @media (max-width:980px),(hover:none){
   /* efectos que cuestan GPU y no aportan en el móvil */
-  .grano,.aurora,.intro-aurora,.hc-luz,.globos,.testi::before,.sh-sello,.sel-portada,.flotantes,.bocadillo,.telon,.cursor{display:none!important}
+  .grano,.aurora,.intro-aurora,.hc-luz,.globos,.testi::before,.sh-sello,.bocadillo,.telon,.cursor{display:none!important}
   *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
   .sec::after{animation:none!important;opacity:.4;filter:none}
   .sh-bg img,.testi,.h2 em,.hero-h1 em,.sh-h1 em,.frase em,.m-links em,.detalle .ico-d,.detalle::after,.detalle::before,.btn-grad::after,.cab-acc .btn-sm::after,.fab.wa::before,.temporada i,
@@ -1716,6 +1740,11 @@ img[loading="lazy"].ok{opacity:1}
   .barra-movil a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border-radius:18px;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.85)}
   .barra-movil .dest{background:var(--grad);color:#fff}
   .barra-movil .ico{width:22px;height:22px}
+  .barra-movil a{font-size:10px;padding:8px 2px;letter-spacing:-.01em}
+  .barra-movil a.r-ig .ico{color:#E1306C}
+  .barra-movil a.r-fb .ico{color:#4C8DFF}
+  .barra-movil a.r-tt .ico{color:#25F4EE}
+  .barra-movil a:not(.dest):not(.r-ig):not(.r-fb):not(.r-tt) .ico{color:#fff}
   .pie{padding-bottom:96px}
 
   /* fx: frase */
@@ -1726,10 +1755,11 @@ img[loading="lazy"].ok{opacity:1}
   /* POMELO: grande, legible y tocable */
   .rueda-sec{padding-block:64px}
   .rueda-sec .rueda-combo{display:block;border-radius:26px;overflow:hidden}
-  .rueda-combo .combo-img{display:block;position:relative;overflow:hidden;aspect-ratio:1/1;background:#1E0A12}
-  .rueda-combo .combo-img .rueda-infografia{position:absolute;left:0;top:0;width:379%;max-width:none;margin:0;transform:translate(-36.75%,-31.35%);border-radius:0;border:0;aspect-ratio:2048/1152}
+  .rueda-combo .combo-img{display:block;position:relative;overflow:hidden;aspect-ratio:1100/860;background:#1E0A12}
+  .rueda-combo .combo-img .rueda-infografia{position:absolute;left:0;top:0;width:186.2%;max-width:none;margin:0;transform:translate(-23.05%,-18.66%);border-radius:0;border:0;aspect-ratio:2048/1152}
   .rueda-combo .infografia-capa .gajo-s{pointer-events:auto}
-  .r-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 12px 4px;background:#1E0A12}
+  .r-chips,.rueda-combo .combo-panel{display:none!important}
+  .r-chips-x{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 12px 4px;background:#1E0A12}
   .r-chip{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;border-radius:14px;border:1px solid rgba(232,196,139,.25);background:rgba(255,255,255,.04);color:rgba(255,255,255,.82);font:700 11.5px/1.15 var(--f-sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
   .r-chip b{font:italic 400 17px/1 var(--f-serif);color:#E8C48B}
   .r-chip.on{background:var(--grad);border-color:transparent;color:#fff}
@@ -1741,4 +1771,14 @@ img[loading="lazy"].ok{opacity:1}
   .f-sello{display:none}
   .f-fotos img{height:150px}
   .rueda-combo .f-btn{width:100%;justify-content:center;min-height:54px}
+}
+
+/* v3.1 · Pomelo en móvil: infografía completa a todo el ancho, tal cual */
+@media (max-width:980px),(hover:none){
+  .rueda-sec{padding-block:48px 40px}
+  .rueda-sec>.cont{width:100%}
+  .rueda-sec .rueda-eti{margin-left:auto;margin-right:auto;display:flex;width:max-content}
+  .rueda-sec .rueda-combo{border-radius:0;border-left:0;border-right:0;box-shadow:none;background:none}
+  .rueda-combo .combo-img{aspect-ratio:auto;overflow:visible;background:none;display:block}
+  .rueda-combo .combo-img .rueda-infografia{position:relative;left:auto;top:auto;width:100%;transform:none;border-radius:0;border:0;margin:0}
 }

@@ -8,7 +8,7 @@ from urllib.parse import quote
 from datos import NEGOCIO as N, SERVICIOS, RESENAS
 from tamanos import TAM
 
-DOMINIO = "https://toronjitagifts.es"  # provisional
+DOMINIO = "https://sefiro888.github.io/toronjitagifts"  # GitHub Pages (cambiar al dominio propio cuando exista)
 VERSION = "18"
 
 
@@ -198,7 +198,7 @@ def redes(clase):
 def cabecera(actual=""):
     def cur(x):
         return ' aria-current="page"' if x == actual else ""
-    serv_m = "".join(f'<a href="{s["slug"]}" style="--i:{i}">{foto(s["hero"], "")}<span>{esc(s["nombre"])}</span></a>' for i, s in enumerate(SERVICIOS))
+    serv_m = "".join(f'<a href="{s["slug"]}" style="--i:{i};--sc:{s["color"]}"><img src="img/sellos/sello-{s["id"]}.webp" width="560" height="560" alt="" loading="lazy" decoding="async"><span>{esc(s["nombre"])}</span></a>' for i, s in enumerate(SERVICIOS))
     return f'''<a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cab">
   <div class="cab-in">
@@ -236,8 +236,43 @@ def cabecera(actual=""):
 </div>'''
 
 
-def pie():
-    serv = "".join(f'<li><a href="{s["slug"]}">{esc(s["nombre"])}</a></li>' for s in SERVICIOS)
+def pie_redes():
+    return f'''<div class="pie-redes">
+  <span class="pr-l">Síguenos y escríbenos</span>
+  <div class="pr-g">
+    <a class="r-ig" href="{N["ig"]}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">{ico("ig")}</a>
+    <a class="r-fb" href="{N["fb"]}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">{ico("fb")}</a>
+    <a class="r-tt" href="{N["tt"]}" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">{ico("tt")}</a>
+    <a class="r-wa" href="{wa()}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">{ico("wa")}</a>
+    <a class="r-tel" href="tel:{N["tel_link"]}">{ico("tel")}<span>{N["tel"]}</span></a>
+  </div>
+</div>'''
+
+
+ETQ_RESERVA = {"bouquets": "tu bouquet", "englobados": "tu regalo englobado", "eventos": "tu decoración",
+               "negocios": "tu escaparate", "brunch": "tu bandeja", "corazon": "tu Dulce Corazón",
+               "cajas": "tu caja personalizada", "fechas": "tu fecha especial"}
+
+
+def invitacion(slug):
+    """Mensaje corto del botón flotante según la página (texto visible, texto del WhatsApp)."""
+    sid = {s["slug"]: s["id"] for s in SERVICIOS}.get(slug)
+    if sid:
+        return f"¿Reservamos {ETQ_RESERVA[sid]}?", f"¡Hola Toronjita! Quiero reservar {ETQ_RESERVA[sid]}"
+    if slug == "contacto.html":
+        return "¿Te ayudamos a reservar?", "¡Hola Toronjita! Quiero reservar mi evento"
+    if slug == "fechas-especiales.html":
+        return "¿Reservas ya tu fecha?", "¡Hola Toronjita! Quiero reservar una fecha especial"
+    if slug == "sobre-toronjita.html":
+        return "¿Hablamos de tu evento?", "¡Hola Toronjita! Quiero hablar de mi evento"
+    if slug.startswith("index") or slug.startswith("portada"):
+        return "¿Preparamos tu sorpresa?", "¡Hola Toronjita! Quiero preparar una sorpresa"
+    return "¿Reservamos tu evento?", "¡Hola Toronjita! Quiero reservar mi evento"
+
+
+def pie(slug=""):
+    msg, wa_txt = invitacion(slug)
+    serv ="".join(f'<li><a href="{s["slug"]}">{esc(s["nombre"])}</a></li>' for s in SERVICIOS)
     return f'''<footer class="pie">
   <div class="aurora" aria-hidden="true"></div>
   <div class="cont">
@@ -246,12 +281,6 @@ def pie():
         <a class="marca" href="index.html"><span class="marca-ico">{gajo_svg(False)}</span><b>Toronjita<small>gifts · vigo</small></b></a>
         <p>Bouquets de globos, regalos englobados, decoración de eventos y sorpresas personalizadas en Vigo. Algo más que un regalo, desde {N["desde"]}.</p>
         <img class="pie-moneda" src="img/sellos/sello-moneda.webp" alt="Sello Toronjita Gifts" width="560" height="560" loading="lazy">
-        <div class="redes">
-          <a href="{N["ig"]}" target="_blank" rel="noopener" aria-label="Instagram">{ico("ig")}</a>
-          <a href="{N["fb"]}" target="_blank" rel="noopener" aria-label="Facebook">{ico("fb")}</a>
-          <a href="{N["tt"]}" target="_blank" rel="noopener" aria-label="TikTok">{ico("tt")}</a>
-          <a href="{wa()}" target="_blank" rel="noopener" aria-label="WhatsApp">{ico("wa")}</a>
-        </div>
       </div>
       <div><h4>Servicios</h4><ul>{serv}</ul></div>
       <div><h4>Toronjita</h4><ul><li><a href="index.html">Inicio</a></li><li><a href="sobre-toronjita.html">Nuestra historia</a></li><li><a href="fechas-especiales.html">Calendario de temporada</a></li><li><a href="contacto.html">Pide presupuesto</a></li><li><a href="index.html#armar-sec">Diseña tu sorpresa</a></li><li><a href="index.html#resenas">Opiniones</a></li></ul></div>
@@ -262,19 +291,21 @@ def pie():
         <li><a href="mailto:{N["email"]}">{ico("mail")}<span>{N["email"]}</span></a></li>
       </ul></div>
     </div>
+    {pie_redes()}
     <p class="pie-gigante" aria-hidden="true">Toronjita</p>
     <div class="pie-legal"><span>© <span class="anio">2026</span> Toronjita Gifts · Vigo, Galicia</span><span>Pago con Bizum · Entregas en Vigo y alrededores · Pedidos desde cualquier país</span></div>
   </div>
 </footer>
 <div class="flotantes">
-  <a class="fab wa" href="{wa()}" target="_blank" rel="noopener" aria-label="WhatsApp">{ico("wa")}<span class="globo-n" aria-hidden="true">1</span>
-    <span class="bocadillo" role="status"><button class="x" aria-label="Cerrar">×</button><b>¡Hola! 👋</b> ¿Preparamos una sorpresa? Cuéntame la ocasión y te ayudo.</span></a>
+  <a class="fab-wa" href="{wa(wa_txt)}" target="_blank" rel="noopener" aria-label="{msg} Reservar por WhatsApp"><span class="fab-wa-t"><b class="fab-wa-eti">Reserva por WhatsApp</b>{msg}</span><span class="fab-wa-ico">{ico("wa")}</span></a>
   <button class="fab arriba" aria-label="Volver arriba">{ico("abajo")}</button>
 </div>
 <nav class="barra-movil" aria-label="Accesos rápidos">
   <a href="tel:{N["tel_link"]}">{ico("tel")}Llamar</a>
+  <a class="r-ig" href="{N["ig"]}" target="_blank" rel="noopener">{ico("ig")}Instagram</a>
+  <a class="r-fb" href="{N["fb"]}" target="_blank" rel="noopener">{ico("fb")}Facebook</a>
   <a class="dest" href="index.html#armar-sec">{ico("regalo")}Mi sorpresa</a>
-  <a href="{wa()}" target="_blank" rel="noopener">{ico("wa")}WhatsApp</a>
+  <a class="r-tt" href="{N["tt"]}" target="_blank" rel="noopener">{ico("tt")}TikTok</a>
 </nav>
 <div class="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada"><img alt=""><button class="cerrar-v" aria-label="Cerrar">×</button><button class="ant" aria-label="Anterior">‹</button><button class="sig" aria-label="Siguiente">›</button><span class="cont-v"></span></div>
 <div class="cursor" aria-hidden="true"><span></span></div>
@@ -333,7 +364,7 @@ def schema_negocio():
     }
 
 
-def pagina(titulo_p, desc, slug, cuerpo, actual="", schemas=None, og_img="img/h/166.webp", intro=False, cls="", robots=False):
+def pagina(titulo_p, desc, slug, cuerpo, actual="", schemas=None, og_img="img/og/inicio.jpg", intro=False, cls="", robots=False):
     sch = "".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in (schemas or []))
     return f'''<!DOCTYPE html>
 <html lang="es">
@@ -349,7 +380,17 @@ def pagina(titulo_p, desc, slug, cuerpo, actual="", schemas=None, og_img="img/h/
 <meta property="og:site_name" content="Toronjita Gifts">
 <meta property="og:title" content="{esc(titulo_p)}">
 <meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{DOMINIO}/{'' if slug == 'index.html' else slug}">
 <meta property="og:image" content="{DOMINIO}/{og_img}">
+<meta property="og:image:secure_url" content="{DOMINIO}/{og_img}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(titulo_p)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(titulo_p)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{DOMINIO}/{og_img}">
 <link rel="icon" href="img/gajo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/logo-300.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -365,7 +406,7 @@ def pagina(titulo_p, desc, slug, cuerpo, actual="", schemas=None, og_img="img/h/
 <main id="contenido">
 {cuerpo}
 </main>
-{pie()}
+{pie(slug)}
 {TEMPORADA_JS}
 <script src="js/app.js?v={VERSION}" defer></script>
 </body>
@@ -394,7 +435,7 @@ def rueda_svg(pref="p"):
         d = sector(i)
         x, y, w, h = zonas[i]
         gs.append(
-            f'<g class="gajo-s" tabindex="0" role="button" aria-pressed="false" aria-label="{esc(sv["nombre"])}" data-dx="0" data-dy="0" style="--sc:{sv["color"]}">'
+            f'<g class="gajo-s" tabindex="0" role="button" aria-pressed="false" aria-label="{esc(sv["nombre"])}" data-href="{sv["slug"]}" data-dx="0" data-dy="0" style="--sc:{sv["color"]}">'
             f'<path class="g-sombra" d="{d}"/><path class="g-luz" d="{d}"/><path class="g-borde" d="{d}"/>'
             f'<rect class="g-etq" x="{x}" y="{y}" width="{w}" height="{h}" rx="40"/>'
             '</g>')
