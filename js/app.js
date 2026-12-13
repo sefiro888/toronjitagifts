@@ -39,6 +39,7 @@
     const s1 = y > 40, s2 = y > 900;
     if (bc.contains('scrolled') !== s1) bc.toggle('scrolled', s1);
     if (bc.contains('scrolled-lejos') !== s2) bc.toggle('scrolled-lejos', s2);
+    const s3 = y > 300; if (bc.contains('wa-on') !== s3) bc.toggle('wa-on', s3);
     if (fino && cab && !bc.contains('menu-abierto')) {
       const o = y > 400 && y > ultY + 2;
       if (o || y < ultY - 2) { cab.classList.toggle('oculta', o); bc.toggle('cab-fuera', o); }
