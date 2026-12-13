@@ -237,7 +237,7 @@ body.menu-abierto{overflow:hidden}
 body.menu-abierto .m-links a{opacity:1;transform:none}
 .m-serv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .m-serv a{display:flex;align-items:center;gap:10px;padding:8px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);font-weight:600;font-size:13.5px;line-height:1.2}
-.m-serv img{width:42px;height:42px;border-radius:11px;object-fit:cover;flex:none}
+.m-serv img{width:52px;height:52px;border-radius:50%;object-fit:contain;flex:none;background:#14050b;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--sc,#FF2D62) 60%,transparent))}
 .m-btns{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
 .m-btns .btn{flex:1}
 
@@ -1729,7 +1729,8 @@ img[loading="lazy"].ok{opacity:1}
   .rueda-combo .combo-img{display:block;position:relative;overflow:hidden;aspect-ratio:1100/860;background:#1E0A12}
   .rueda-combo .combo-img .rueda-infografia{position:absolute;left:0;top:0;width:186.2%;max-width:none;margin:0;transform:translate(-23.05%,-18.66%);border-radius:0;border:0;aspect-ratio:2048/1152}
   .rueda-combo .infografia-capa .gajo-s{pointer-events:auto}
-  .r-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 12px 4px;background:#1E0A12}
+  .r-chips,.rueda-combo .combo-panel{display:none!important}
+  .r-chips-x{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 12px 4px;background:#1E0A12}
   .r-chip{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;border-radius:14px;border:1px solid rgba(232,196,139,.25);background:rgba(255,255,255,.04);color:rgba(255,255,255,.82);font:700 11.5px/1.15 var(--f-sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
   .r-chip b{font:italic 400 17px/1 var(--f-serif);color:#E8C48B}
   .r-chip.on{background:var(--grad);border-color:transparent;color:#fff}
