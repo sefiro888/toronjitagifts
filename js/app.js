@@ -15,7 +15,7 @@
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('a');
-    if (!a || !telon || reduce) return;
+    if (!a || !telon || reduce || !fino) return;
     const href = a.getAttribute('href') || '';
     if (a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || !/\.html(#.*)?$/.test(href) || href.startsWith('http')) return;
     if (href.split('#')[0] === location.pathname.split('/').pop() && href.includes('#')) return;
@@ -30,16 +30,22 @@
   addEventListener('pageshow', e => { if (e.persisted && telon) { telon.classList.remove('cubre'); telon.classList.add('sale'); } });
   addEventListener('load', () => document.body.classList.add('cargado'));
 
-  /* ---- Cabecera que se esconde al bajar ---- */
+  /* ---- Cabecera que se esconde al bajar (solo en escritorio) y estados de scroll, 1 vez por fotograma ---- */
   const cab = $('.cab');
-  let ultY = scrollY;
-  addEventListener('scroll', () => {
-    const y = scrollY;
-    document.body.classList.toggle('scrolled', y > 40);
-    document.body.classList.toggle('scrolled-lejos', y > 900);
-    if (cab && !document.body.classList.contains('menu-abierto')) { const o = y > 400 && y > ultY + 2; if (o || y < ultY - 2) { cab.classList.toggle('oculta', o); document.body.classList.toggle('cab-fuera', o); } }
+  let ultY = scrollY, tick = false;
+  const alScroll = () => {
+    tick = false;
+    const y = scrollY, bc = document.body.classList;
+    const s1 = y > 40, s2 = y > 900;
+    if (bc.contains('scrolled') !== s1) bc.toggle('scrolled', s1);
+    if (bc.contains('scrolled-lejos') !== s2) bc.toggle('scrolled-lejos', s2);
+    if (fino && cab && !bc.contains('menu-abierto')) {
+      const o = y > 400 && y > ultY + 2;
+      if (o || y < ultY - 2) { cab.classList.toggle('oculta', o); bc.toggle('cab-fuera', o); }
+    }
     ultY = y;
-  }, { passive: true });
+  };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(alScroll); } }, { passive: true });
 
   /* ---- Mega menú ---- */
   $$('.desp').forEach(d => {
@@ -78,7 +84,7 @@
       const n = Math.round(prog * ps.length);
       ps.forEach((p, i) => p.classList.toggle('on', i < n));
     };
-    addEventListener('scroll', upd, { passive: true }); upd();
+    let tk = false; addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(() => { tk = false; upd(); }); } }, { passive: true }); upd();
   });
 
   /* ---- Contadores ---- */
@@ -129,14 +135,14 @@
     dots.forEach((d, j) => d.addEventListener('click', () => ir(j)));
     if (slides.length) ir(0);
     const capa = $('.slides', hero);
-    if (!reduce && capa) addEventListener('scroll', () => {
+    if (!reduce && fino && capa) addEventListener('scroll', () => {
       const y = scrollY;
       if (y < innerHeight) capa.style.transform = `translateY(${y * .25}px)`;
     }, { passive: true });
   }
 
   /* ---- Paralaje de fondos de cierre y cabeceras interiores ---- */
-  if (!reduce) {
+  if (!reduce && fino) {
     const par = $$('.cierre-bg, .sh-bg');
     addEventListener('scroll', () => par.forEach(el => {
       const r = el.parentElement.getBoundingClientRect();
@@ -240,11 +246,14 @@
   const sub = $$('.sub-nav a');
   if (sub.length) {
     const secs = sub.map(a => $(a.getAttribute('href'))).filter(Boolean);
-    addEventListener('scroll', () => {
+    let ts = false;
+    const marcar = () => {
+      ts = false;
       let k = 0;
       secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) k = i; });
       sub.forEach((a, i) => a.classList.toggle('activo', i === k));
-    }, { passive: true });
+    };
+    addEventListener('scroll', () => { if (!ts) { ts = true; requestAnimationFrame(marcar); } }, { passive: true });
   }
 
   /* ---- Arma tu sorpresa → WhatsApp ---- */
@@ -329,7 +338,7 @@
   /* ---- Pomelo interactivo: los gajos se iluminan y el panel muestra el servicio ---- */
   $$('.rueda').forEach(rueda => {
     const wrap = rueda.closest('.rueda-wrap') || rueda.parentElement;
-    const gajos = $$('.gajo-s', rueda), cards = $$('.r-card', wrap), puntos = $$('.r-puntos i', wrap);
+    const gajos = $$('.gajo-s', rueda), cards = $$('.r-card', wrap), puntos = $$('.r-puntos i', wrap), chips = $$('.r-chip', wrap);
     if (!gajos.length) return;
     let act = 0, fijo = false, auto, pausa;
     const activar = i => {
@@ -342,6 +351,7 @@
       });
       cards.forEach((c, k) => c.classList.toggle('activo', k === act));
       puntos.forEach((p, k) => p.classList.toggle('on', k === act));
+      chips.forEach((c, k) => { c.classList.toggle('on', k === act); c.setAttribute('aria-pressed', k === act); });
     };
     const arrancar = () => { clearInterval(auto); if (!reduce && !fijo) auto = setInterval(() => activar(act + 1), 3800); };
     const parar = () => { clearInterval(auto); clearTimeout(pausa); };
@@ -352,6 +362,7 @@
       g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fijo = true; parar(); activar(i); } });
       g.addEventListener('focus', () => { parar(); activar(i); });
     });
+    chips.forEach((c, i) => c.addEventListener('click', () => { fijo = true; parar(); activar(i); }));
     puntos.forEach((p, i) => p.addEventListener('click', () => { fijo = true; parar(); activar(i); }));
     $$('.r-prev, .r-next', wrap).forEach(b => b.addEventListener('click', () => { fijo = true; parar(); activar(act + (b.classList.contains('r-next') ? 1 : -1)); }));
     activar(0);
