@@ -1726,8 +1726,8 @@ img[loading="lazy"].ok{opacity:1}
   /* POMELO: grande, legible y tocable */
   .rueda-sec{padding-block:64px}
   .rueda-sec .rueda-combo{display:block;border-radius:26px;overflow:hidden}
-  .rueda-combo .combo-img{display:block;position:relative;overflow:hidden;aspect-ratio:1/1;background:#1E0A12}
-  .rueda-combo .combo-img .rueda-infografia{position:absolute;left:0;top:0;width:379%;max-width:none;margin:0;transform:translate(-36.75%,-31.35%);border-radius:0;border:0;aspect-ratio:2048/1152}
+  .rueda-combo .combo-img{display:block;position:relative;overflow:hidden;aspect-ratio:1100/860;background:#1E0A12}
+  .rueda-combo .combo-img .rueda-infografia{position:absolute;left:0;top:0;width:186.2%;max-width:none;margin:0;transform:translate(-23.05%,-18.66%);border-radius:0;border:0;aspect-ratio:2048/1152}
   .rueda-combo .infografia-capa .gajo-s{pointer-events:auto}
   .r-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 12px 4px;background:#1E0A12}
   .r-chip{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;border-radius:14px;border:1px solid rgba(232,196,139,.25);background:rgba(255,255,255,.04);color:rgba(255,255,255,.82);font:700 11.5px/1.15 var(--f-sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
