@@ -40,8 +40,8 @@
     if (bc.contains('scrolled') !== s1) bc.toggle('scrolled', s1);
     if (bc.contains('scrolled-lejos') !== s2) bc.toggle('scrolled-lejos', s2);
     const s3 = y > 300; if (bc.contains('wa-on') !== s3) bc.toggle('wa-on', s3);
-    if (cab && !bc.contains('menu-abierto')) {
-      const d = y - ultY, um = fino ? 2 : 8;
+    if (fino && cab && !bc.contains('menu-abierto')) {
+      const d = y - ultY, um = 2;
       if (d > um && y > 160) { cab.classList.add('oculta'); bc.add('cab-fuera'); }
       else if (d < -um || y < 80) { cab.classList.remove('oculta'); bc.remove('cab-fuera'); }
     }

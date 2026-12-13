@@ -1812,7 +1812,7 @@ img[loading="lazy"].ok{opacity:1}
   .flotantes,.sub-nav{display:none!important}
   /* cabecera fina, pegada arriba; se esconde al bajar y vuelve al subir */
   .cab{inset:0 0 auto;transition:transform .28s ease}
-  .cab.oculta{transform:translateY(-110%)}
+  .cab.oculta{transform:none!important}
   .cab-in{width:100%;margin:0;padding:6px 10px 6px 14px;border-radius:0 0 20px 20px;border-width:0 0 1px;min-height:0}
   .marca-ico{width:30px;height:30px}
   .marca b{font-size:21px}
