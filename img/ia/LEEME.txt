@@ -1,0 +1,4 @@
+Guarda aqui las imagenes generadas con prompts-imagenes/PROMPTS.md
+(portada-hero.jpg, cierre.jpg, hero-bouquets.jpg, hero-englobados.jpg, hero-eventos.jpg,
+hero-escaparates.jpg, hero-brunch.jpg, hero-dulce.jpg, hero-cajas.jpg, hero-fechas.jpg,
+hero-sobre.jpg, hero-contacto.jpg) y ejecuta: python -I _generador/build.py

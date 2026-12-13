@@ -1,0 +1,3 @@
+Aqui iran los sellos / marcas de agua (PNG con fondo transparente, uno por servicio).
+Nombres sugeridos: sello-toronjita.png, sello-bouquets.png, sello-englobados.png, sello-eventos.png,
+sello-negocios.png, sello-brunch.png, sello-corazon.png, sello-cajas.png, sello-fechas.png
