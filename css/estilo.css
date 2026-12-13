@@ -1804,3 +1804,28 @@ img[loading="lazy"].ok{opacity:1}
   .sel-portada{display:none}
   .cab-port{display:inline-flex}
 }
+
+/* =========================================================================
+   v3.2 · Móvil: menos barras, más contenido
+   ========================================================================= */
+@media (max-width:980px),(hover:none){
+  .flotantes,.sub-nav{display:none!important}
+  /* cabecera fina, pegada arriba; se esconde al bajar y vuelve al subir */
+  .cab{inset:0 0 auto;transition:transform .28s ease}
+  .cab.oculta{transform:translateY(-110%)}
+  .cab-in{width:100%;margin:0;padding:6px 10px 6px 14px;border-radius:0 0 20px 20px;border-width:0 0 1px;min-height:0}
+  .marca-ico{width:30px;height:30px}
+  .marca b{font-size:21px}
+  .marca small{font-size:7.5px;margin-top:3px}
+  .cab-acc .btn.btn-sm{display:none}
+  .burger{width:42px;height:42px}
+  .burger span{left:12px;right:12px}
+  .burger span:first-child{top:16px}.burger span:last-child{top:23px}
+  body.menu-abierto .burger span:first-child,body.menu-abierto .burger span:last-child{top:19.5px}
+  /* barra inferior compacta con 4 accesos */
+  .barra-movil{padding:4px;border-radius:20px;bottom:max(8px,env(safe-area-inset-bottom));width:min(460px,calc(100% - 16px))}
+  .barra-movil a{padding:7px 2px 6px;gap:2px;font-size:10.5px;border-radius:16px}
+  .barra-movil .ico{width:20px;height:20px}
+  .barra-movil .wa-m{color:#25D366}
+  .pie{padding-bottom:84px}
+}

@@ -40,11 +40,12 @@
     if (bc.contains('scrolled') !== s1) bc.toggle('scrolled', s1);
     if (bc.contains('scrolled-lejos') !== s2) bc.toggle('scrolled-lejos', s2);
     const s3 = y > 300; if (bc.contains('wa-on') !== s3) bc.toggle('wa-on', s3);
-    if (fino && cab && !bc.contains('menu-abierto')) {
-      const o = y > 400 && y > ultY + 2;
-      if (o || y < ultY - 2) { cab.classList.toggle('oculta', o); bc.toggle('cab-fuera', o); }
+    if (cab && !bc.contains('menu-abierto')) {
+      const d = y - ultY, um = fino ? 2 : 8;
+      if (d > um && y > 160) { cab.classList.add('oculta'); bc.add('cab-fuera'); }
+      else if (d < -um || y < 80) { cab.classList.remove('oculta'); bc.remove('cab-fuera'); }
     }
-    ultY = y;
+    if (Math.abs(y - ultY) > (fino ? 2 : 8)) ultY = y;
   };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(alScroll); } }, { passive: true });
 
