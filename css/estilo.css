@@ -943,7 +943,7 @@ body.cab-fuera .sub-nav{top:14px}
   .etq-r{font-size:15px}
   .hero-b .hero-h1,.hero-c .hero-h1,.hero-d .hero-h1{font-size:clamp(60px,17vw,90px)}
   .hc-pol{width:42%}
-  .sel-portada{left:10px;right:10px;bottom:82px;justify-content:space-between;overflow-x:auto}
+  .sel-portada{display:none}
   .sel-portada>span{display:none}
   .sel-portada{transition:opacity .4s}
   
@@ -1152,7 +1152,7 @@ img[loading="lazy"].ok{opacity:1}
   .hito-a::after{left:-32px;right:auto}
   .hito-c{margin:0;flex-direction:column;align-items:flex-start}
   .hito-c img{width:100%;height:180px}
-  .flotantes{bottom:84px;right:14px}
+  .flotantes{bottom:100px;right:14px;gap:14px}
   .fab{width:54px;height:54px}
   .bocadillo{width:220px}
   .barra-movil{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:100;padding:6px;border-radius:24px;background:rgba(20,4,11,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 40px -14px rgba(0,0,0,.6)}
